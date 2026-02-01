@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Notes Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="cloud">
+                    <span class="cloud-emoji">☁️ 📝</span>
+                    <h1>Notes Manager</h1>
+                </div>
+                <p>Organize your thoughts with ease</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel: Create/Edit Notes -->
+            <section class="notes-editor">
+                <h2>Create/Edit Note</h2>
+                
+                <div class="form-group">
+                    <label for="noteTitle">Title</label>
+                    <input type="text" id="noteTitle" placeholder="Enter note title..." maxlength="50">
+                </div>
+
+                <div class="form-group">
+                    <label for="noteContent">Content</label>
+                    <textarea id="noteContent" placeholder="Enter your notes here..." rows="8"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="noteColor">Color</label>
+                    <div class="color-palette">
+                        <button class="color-btn" data-color="#FFE5E5" title="Red" style="background-color: #FFE5E5;"></button>
+                        <button class="color-btn" data-color="#FFF4E5" title="Orange" style="background-color: #FFF4E5;"></button>
+                        <button class="color-btn" data-color="#FFFCE5" title="Yellow" style="background-color: #FFFCE5;"></button>
+                        <button class="color-btn" data-color="#E5F5E5" title="Green" style="background-color: #E5F5E5;"></button>
+                        <button class="color-btn" data-color="#E5F0FF" title="Blue" style="background-color: #E5F0FF;"></button>
+                        <button class="color-btn" data-color="#F0E5FF" title="Purple" style="background-color: #F0E5FF;"></button>
+                        <button class="color-btn" data-color="#E5E5E5" title="Gray" style="background-color: #E5E5E5;"></button>
+                    </div>
+                    <input type="hidden" id="noteColor" value="#FFE5E5">
+                </div>
+
+                <div class="button-group">
+                    <button id="saveBtn" class="btn btn-primary">💾 Save Note</button>
+                    <button id="clearBtn" class="btn btn-secondary">🔄 Clear</button>
+                </div>
+
+                <div id="editStatus" class="status-message"></div>
+            </section>
+
+            <!-- Right Panel: Notes Display -->
+            <section class="notes-display">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="🔍 Search notes by title or content..." maxlength="100">
+                </div>
+
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-filter="all">All Notes</button>
+                    <button class="filter-btn" data-filter="recent">Recent</button>
+                    <button class="filter-btn" data-filter="alphabetical">A-Z</button>
+                </div>
+
+                <div class="stats">
+                    <span id="totalNotes">Total: 0</span>
+                    <span id="searchResults"></span>
+                </div>
+
+                <div id="notesList" class="notes-grid">
+                    <p class="no-notes">No notes yet. Create one to get started! ✨</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for confirming deletion -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <p>Are you sure you want to delete this note?</p>
+            <div class="modal-buttons">
+                <button id="confirmDeleteBtn" class="btn btn-danger">Delete</button>
+                <button id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for viewing full note -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content">
+            <h3 id="viewTitle">Note Title</h3>
+            <p id="viewDate" style="font-size:0.9em;color:#666;margin-bottom:12px;"></p>
+            <div id="viewContent" style="text-align:left;max-height:420px;overflow:auto;margin-bottom:16px;color:#333;"></div>
+            <div class="modal-buttons">
+                <button id="viewEditBtn" class="btn edit-btn">✏️ Edit</button>
+                <button id="viewDeleteBtn" class="btn delete-btn">🗑️ Delete</button>
+                <button id="viewCloseBtn" class="btn btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
